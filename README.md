@@ -1,4 +1,4 @@
-# CloudSentinelX
+# Cloudtracex-aws-soc-risk-intelligence
 
 ## AWS SOC Risk Intelligence and Attack Path Visualization Platform
 
