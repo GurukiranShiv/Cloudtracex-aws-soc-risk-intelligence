@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+inputs/cloudtrail/**/*.json
+inputs/threatintel/*.json
+inputs/threatintel/*.csv
+inputs/threatintel/*.gz
+reports/*.json
+reports/*.html

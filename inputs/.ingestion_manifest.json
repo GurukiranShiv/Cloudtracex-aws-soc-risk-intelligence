@@ -1,0 +1,47 @@
+[
+  {
+    "filename": "cloudtrail_attack_records.json",
+    "detected_kind": "cloudtrail",
+    "status": "accepted",
+    "records_found": 5,
+    "findings_created": 5,
+    "saved_to": "inputs\\cloudtrail\\web_uploads\\1782813385\\cloudtrail_attack_records.json",
+    "message": "Detected CloudTrail event fields. Parsed successfully."
+  },
+  {
+    "filename": "guardduty_findings.json",
+    "detected_kind": "guardduty",
+    "status": "accepted",
+    "records_found": 2,
+    "findings_created": 2,
+    "saved_to": "inputs\\guardduty\\web_uploads\\1782813385\\guardduty_findings.json",
+    "message": "Detected GuardDuty native finding JSON. Parsed successfully."
+  },
+  {
+    "filename": "prowler_findings_ocsf.json",
+    "detected_kind": "prowler",
+    "status": "accepted",
+    "records_found": 4,
+    "findings_created": 4,
+    "saved_to": "inputs\\prowler\\web_uploads\\1782813385\\prowler_findings_ocsf.json",
+    "message": "Detected Prowler JSON/OCSF finding fields. Parsed successfully."
+  },
+  {
+    "filename": "securityhub_asff_findings.json",
+    "detected_kind": "securityhub",
+    "status": "accepted",
+    "records_found": 2,
+    "findings_created": 2,
+    "saved_to": "inputs\\securityhub\\web_uploads\\1782813385\\securityhub_asff_findings.json",
+    "message": "Detected Security Hub ASFF JSON. Parsed successfully."
+  },
+  {
+    "filename": "cloudtrail_attack_events.jsonl",
+    "detected_kind": "cloudtrail",
+    "status": "accepted",
+    "records_found": 5,
+    "findings_created": 5,
+    "saved_to": "inputs\\cloudtrail\\web_uploads\\1782813385\\cloudtrail_attack_events.jsonl",
+    "message": "Detected CloudTrail event fields. Parsed successfully."
+  }
+]

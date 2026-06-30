@@ -1,0 +1,156 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/dev-admin",
+        "accountId": "123456789012",
+        "userName": "dev-admin"
+      },
+      "eventTime": "2026-06-30T08:10:12Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "AuthorizeSecurityGroupIngress",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.23",
+      "userAgent": "aws-cli/2.15.0",
+      "requestParameters": {
+        "groupId": "sg-0abc123def4567890",
+        "ipPermissions": {
+          "items": [
+            {
+              "ipProtocol": "tcp",
+              "fromPort": 22,
+              "toPort": 22,
+              "ipRanges": {
+                "items": [
+                  {
+                    "cidrIp": "0.0.0.0/0"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "responseElements": {
+        "requestId": "req-111",
+        "return": true
+      },
+      "eventID": "11111111-1111-1111-1111-111111111111",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/security-admin",
+        "accountId": "123456789012",
+        "userName": "security-admin"
+      },
+      "eventTime": "2026-06-30T08:14:41Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.44",
+      "userAgent": "console.amazonaws.com",
+      "requestParameters": {
+        "name": "org-cloudtrail-main"
+      },
+      "responseElements": null,
+      "eventID": "22222222-2222-2222-2222-222222222222",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::123456789012:assumed-role/AppServerRole/i-0123abc",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::123456789012:role/AppServerRole",
+            "userName": "AppServerRole"
+          }
+        }
+      },
+      "eventTime": "2026-06-30T08:18:03Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "ec2.amazonaws.com",
+      "userAgent": "aws-sdk-go/1.44",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/ProductionAdminRole",
+        "roleSessionName": "investigation-session"
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLE"
+        }
+      },
+      "eventID": "33333333-3333-3333-3333-333333333333",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/storage-admin",
+        "accountId": "123456789012",
+        "userName": "storage-admin"
+      },
+      "eventTime": "2026-06-30T08:22:25Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.77",
+      "userAgent": "aws-cli/2.15.0",
+      "requestParameters": {
+        "bucketName": "customer-data-prod",
+        "bucketPolicy": {
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::customer-data-prod/*"
+            }
+          ]
+        }
+      },
+      "responseElements": null,
+      "eventID": "44444444-4444-4444-4444-444444444444",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/dev-admin",
+        "accountId": "123456789012",
+        "userName": "dev-admin"
+      },
+      "eventTime": "2026-06-30T08:29:10Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.23",
+      "userAgent": "aws-cli/2.15.0",
+      "requestParameters": {
+        "roleName": "AppServerRole",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "eventID": "55555555-5555-5555-5555-555555555555",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    }
+  ]
+}

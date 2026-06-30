@@ -1,0 +1,80 @@
+{
+  "Findings": [
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "securityhub-001-public-s3",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/S3.8",
+      "AwsAccountId": "123456789012",
+      "Types": [
+        "Software and Configuration Checks/AWS Security Best Practices"
+      ],
+      "CreatedAt": "2026-06-30T08:25:00Z",
+      "UpdatedAt": "2026-06-30T08:25:00Z",
+      "Severity": {
+        "Label": "CRITICAL",
+        "Normalized": 95
+      },
+      "Title": "S3 bucket should block public access",
+      "Description": "The S3 bucket customer-data-prod allows public access through bucket policy.",
+      "Resources": [
+        {
+          "Type": "AwsS3Bucket",
+          "Id": "arn:aws:s3:::customer-data-prod",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED"
+      },
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Enable S3 Block Public Access and remove public bucket policy statements."
+        }
+      },
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE"
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "securityhub-002-public-ssh",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/EC2.13",
+      "AwsAccountId": "123456789012",
+      "Types": [
+        "Software and Configuration Checks/AWS Security Best Practices"
+      ],
+      "CreatedAt": "2026-06-30T08:26:00Z",
+      "UpdatedAt": "2026-06-30T08:26:00Z",
+      "Severity": {
+        "Label": "HIGH",
+        "Normalized": 80
+      },
+      "Title": "Security group should not allow unrestricted SSH access",
+      "Description": "Security group sg-0abc123def4567890 allows TCP/22 from 0.0.0.0/0.",
+      "Resources": [
+        {
+          "Type": "AwsEc2SecurityGroup",
+          "Id": "sg-0abc123def4567890",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "Compliance": {
+        "Status": "FAILED"
+      },
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Restrict inbound SSH to trusted ranges or remove public SSH access."
+        }
+      },
+      "Workflow": {
+        "Status": "NEW"
+      },
+      "RecordState": "ACTIVE"
+    }
+  ]
+}

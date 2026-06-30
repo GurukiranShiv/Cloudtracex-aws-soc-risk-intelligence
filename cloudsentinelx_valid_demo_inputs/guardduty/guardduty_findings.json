@@ -1,0 +1,104 @@
+{
+  "Findings": [
+    {
+      "schemaVersion": "2.0",
+      "accountId": "123456789012",
+      "region": "us-east-1",
+      "partition": "aws",
+      "id": "gd-001-portprobe",
+      "arn": "arn:aws:guardduty:us-east-1:123456789012:detector/abc/finding/gd-001-portprobe",
+      "type": "Recon:EC2/PortProbeUnprotectedPort",
+      "resource": {
+        "resourceType": "Instance",
+        "instanceDetails": {
+          "instanceId": "i-0123456789abcdef0",
+          "instanceType": "t3.micro",
+          "tags": [
+            {
+              "key": "Name",
+              "value": "prod-web"
+            }
+          ],
+          "networkInterfaces": [
+            {
+              "privateIpAddress": "10.0.1.20",
+              "securityGroups": [
+                {
+                  "groupId": "sg-0abc123def4567890",
+                  "groupName": "prod-web-sg"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "service": {
+        "serviceName": "guardduty",
+        "detectorId": "abc",
+        "action": {
+          "portProbeAction": {
+            "blocked": false,
+            "portProbeDetails": [
+              {
+                "localPortDetails": {
+                  "port": 22,
+                  "portName": "SSH"
+                },
+                "remoteIpDetails": {
+                  "ipAddressV4": "203.0.113.55",
+                  "country": {
+                    "countryName": "Exampleland"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "eventFirstSeen": "2026-06-30T08:11:00Z",
+        "eventLastSeen": "2026-06-30T08:15:00Z",
+        "count": 5
+      },
+      "severity": 8.2,
+      "createdAt": "2026-06-30T08:15:30Z",
+      "updatedAt": "2026-06-30T08:15:30Z",
+      "title": "EC2 instance has an unprotected port being probed",
+      "description": "An EC2 instance with internet-accessible SSH received probing activity."
+    },
+    {
+      "schemaVersion": "2.0",
+      "accountId": "123456789012",
+      "region": "us-east-1",
+      "id": "gd-002-cloudtrail-disabled",
+      "type": "Stealth:IAMUser/CloudTrailLoggingDisabled",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "security-admin",
+          "principalId": "AIDAEXAMPLE",
+          "accessKeyId": "AKIAEXAMPLE"
+        }
+      },
+      "service": {
+        "serviceName": "guardduty",
+        "action": {
+          "awsApiCallAction": {
+            "api": "StopLogging",
+            "serviceName": "cloudtrail.amazonaws.com",
+            "callerType": "Remote IP",
+            "remoteIpDetails": {
+              "ipAddressV4": "203.0.113.44"
+            }
+          }
+        },
+        "eventFirstSeen": "2026-06-30T08:14:41Z",
+        "eventLastSeen": "2026-06-30T08:14:41Z",
+        "count": 1
+      },
+      "severity": 9.1,
+      "createdAt": "2026-06-30T08:16:00Z",
+      "updatedAt": "2026-06-30T08:16:00Z",
+      "title": "CloudTrail logging was disabled",
+      "description": "An IAM user disabled CloudTrail logging, which may indicate defense evasion."
+    }
+  ]
+}

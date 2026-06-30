@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CloudSentinelX</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">AWS SOC Risk Intelligence</p>
+      <h1>CloudSentinelX</h1>
+      <p class="subtitle">Drag, analyze, and correlate CloudTrail, Prowler, GuardDuty, and Security Hub outputs into analyst-first SOC risk decisions.</p>
+    </div>
+    <div class="orb"><span></span></div>
+  </header>
+
+  <main class="layout">
+    <section class="cards">
+      <article class="card"><span>Total Findings</span><strong id="total-findings">--</strong></article>
+      <article class="card"><span>CloudTrail Events</span><strong id="total-events">--</strong></article>
+      <article class="card"><span>Avg SOC Score</span><strong id="avg-score">--</strong></article>
+      <article class="card danger"><span>Critical / High</span><strong id="critical-high">--</strong></article>
+    </section>
+
+    <section class="panel source-panel" id="source-panel">
+      <div class="panel-title">
+        <h2>Input Status</h2>
+        <div class="button-row">
+          <button id="refresh-btn" type="button">Refresh</button>
+          <button id="report-btn" type="button">Download JSON Report</button>
+          <button id="clear-btn" class="ghost" type="button">Clear Uploads</button>
+        </div>
+      </div>
+      <p id="source-message">Checking local inputs...</p>
+      <pre class="command">Recommended: drag real output files below.
+Examples: CloudTrail event JSON, Prowler CSV/JSON output, GuardDuty finding JSON, Security Hub ASFF JSON.
+Not valid input: CloudFormation templates, README/docs, screenshots, HTML pages.</pre>
+    </section>
+
+    <section class="panel upload-panel">
+      <div class="panel-title">
+        <h2>Drag & Drop AWS Security Outputs</h2>
+        <span class="pill">Rejects invalid files instead of silently accepting them</span>
+      </div>
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-icon">⇪</div>
+        <h3>Drop files here or click to upload</h3>
+        <p>Supports CloudTrail JSON/JSON.GZ/JSONL, Prowler CSV/JSON-OCSF/JSON-ASFF, GuardDuty JSON, and Security Hub ASFF JSON.</p>
+        <input id="file-input" type="file" multiple accept=".json,.jsonl,.ndjson,.csv,.gz" />
+      </div>
+      <div id="upload-status" class="upload-status">No browser uploads yet.</div>
+    </section>
+
+    <section class="panel diagnostics-panel">
+      <div class="panel-title"><h2>File Ingestion Diagnostics</h2><span class="pill">Technical parser status</span></div>
+      <div id="diagnostics" class="diagnostics"><p class="muted">No diagnostics yet.</p></div>
+    </section>
+
+    <section class="grid-two">
+      <div class="panel"><h2>Service Risk Heatmap</h2><div id="service-bars" class="bars"></div></div>
+      <div class="panel"><h2>Top AWS API Events</h2><div id="event-bars" class="bars compact"></div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><h2>SOC Triage Queue</h2><span class="pill">Risk-ranked with evidence</span></div>
+      <div id="findings" class="findings"></div>
+    </section>
+
+    <section class="grid-two">
+      <div class="panel"><h2>Attack Path View</h2><div id="attack-path" class="attack-path"></div></div>
+      <div class="panel"><h2>CloudTrail Investigation Timeline</h2><div id="timeline" class="timeline"></div></div>
+    </section>
+
+    <section class="panel technical-panel">
+      <div class="panel-title"><h2>Technical Output</h2><span class="pill">SOC explainability</span></div>
+      <pre id="technical-output" class="technical-output">Waiting for analysis...</pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

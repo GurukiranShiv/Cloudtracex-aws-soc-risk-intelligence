@@ -1,0 +1,134 @@
+[
+  {
+    "metadata": {
+      "product": {
+        "name": "Prowler"
+      },
+      "version": "demo-compatible"
+    },
+    "finding_info": {
+      "title": "Security group allows SSH from 0.0.0.0/0",
+      "desc": "Public SSH exposure can allow brute force or unauthorized administration attempts.",
+      "uid": "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22"
+    },
+    "status": "FAIL",
+    "severity": "High",
+    "resources": [
+      {
+        "uid": "sg-0abc123def4567890",
+        "name": "prod-web-sg",
+        "type": "AwsEc2SecurityGroup"
+      }
+    ],
+    "cloud": {
+      "provider": "AWS",
+      "region": "us-east-1",
+      "account_uid": "123456789012"
+    },
+    "service": {
+      "name": "ec2"
+    },
+    "remediation": {
+      "desc": "Restrict SSH ingress to approved corporate IP ranges or use AWS Systems Manager Session Manager."
+    }
+  },
+  {
+    "metadata": {
+      "product": {
+        "name": "Prowler"
+      },
+      "version": "demo-compatible"
+    },
+    "finding_info": {
+      "title": "S3 bucket allows public read through bucket policy",
+      "desc": "Public access to customer data bucket may expose sensitive business data.",
+      "uid": "s3_bucket_public_access"
+    },
+    "status": "FAIL",
+    "severity": "Critical",
+    "resources": [
+      {
+        "uid": "arn:aws:s3:::customer-data-prod",
+        "name": "customer-data-prod",
+        "type": "AwsS3Bucket"
+      }
+    ],
+    "cloud": {
+      "provider": "AWS",
+      "region": "us-east-1",
+      "account_uid": "123456789012"
+    },
+    "service": {
+      "name": "s3"
+    },
+    "remediation": {
+      "desc": "Enable S3 Block Public Access and remove anonymous principals from bucket policy."
+    }
+  },
+  {
+    "metadata": {
+      "product": {
+        "name": "Prowler"
+      },
+      "version": "demo-compatible"
+    },
+    "finding_info": {
+      "title": "CloudTrail logging is disabled for the main trail",
+      "desc": "Disabled CloudTrail logging reduces incident investigation visibility and may indicate defense evasion.",
+      "uid": "cloudtrail_trail_logging_enabled"
+    },
+    "status": "FAIL",
+    "severity": "Critical",
+    "resources": [
+      {
+        "uid": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org-cloudtrail-main",
+        "name": "org-cloudtrail-main",
+        "type": "AwsCloudTrailTrail"
+      }
+    ],
+    "cloud": {
+      "provider": "AWS",
+      "region": "us-east-1",
+      "account_uid": "123456789012"
+    },
+    "service": {
+      "name": "cloudtrail"
+    },
+    "remediation": {
+      "desc": "Re-enable CloudTrail logging and alert on StopLogging/DeleteTrail events."
+    }
+  },
+  {
+    "metadata": {
+      "product": {
+        "name": "Prowler"
+      },
+      "version": "demo-compatible"
+    },
+    "finding_info": {
+      "title": "Role has AdministratorAccess policy attached",
+      "desc": "Overprivileged role increases blast radius if credentials are compromised.",
+      "uid": "iam_policy_allows_full_administrative_privileges"
+    },
+    "status": "FAIL",
+    "severity": "High",
+    "resources": [
+      {
+        "uid": "arn:aws:iam::123456789012:role/AppServerRole",
+        "name": "AppServerRole",
+        "type": "AwsIamRole"
+      }
+    ],
+    "cloud": {
+      "provider": "AWS",
+      "region": "global",
+      "account_uid": "123456789012"
+    },
+    "service": {
+      "name": "iam"
+    },
+    "remediation": {
+      "desc": "Replace AdministratorAccess with least-privilege policy scoped to required actions."
+    }
+  }
+]
